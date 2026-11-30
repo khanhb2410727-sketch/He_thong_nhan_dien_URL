@@ -1,7 +1,8 @@
+
 <template>
   <div v-if="result" class="dashboard-page wireframe-dashboard">
     <button class="dashboard-back" type="button" @click="router.push('/')">
-      <ArrowLeft :size="18" /> Quét URL khác
+      <ArrowLeft :size="18" /> Phân tích URL khác
     </button>
 
     <div class="dashboard-columns">
@@ -13,48 +14,55 @@
           :index="index"
           :url="result.url"
         />
+
         <div v-if="!result.predictions.length" class="empty-state">
           Backend chưa trả về kết quả mô hình.
         </div>
       </section>
 
-      <section class="phishing-panel" aria-label="Thông tin URL phishing">
-        <h2>PHISHING URL INFORMATION</h2>
+      <section class="phishing-panel" aria-label="Thông tin phân tích URL">
+        <div class="phishing-panel-header">
+            <h2>THÔNG TIN PHÂN TÍCH URL</h2>
+        </div>
 
         <div class="info-block">
-          <h3>URL Details</h3>
+          <h3>Thông tin URL</h3>
           <div class="info-value">{{ result.url }}</div>
         </div>
 
         <div class="info-block">
-          <h3>Domain Age</h3>
+          <h3>Tuổi tên miền</h3>
           <div class="info-value">
-            <span>Domain created: {{ formatDomainDate(result.urlInfo.registeredAt) }}</span>
+            <span>
+              Ngày đăng ký tên miền:
+              {{ formatDomainDate(result.urlInfo.registeredAt) }}
+            </span>
             <span>{{ domainAgeText }}</span>
           </div>
         </div>
 
         <div class="info-block">
-          <h3>SSL Certificate</h3>
+          <h3>Chứng chỉ bảo mật SSL</h3>
           <div class="info-value">
-            <span>Status: {{ sslStatus }}</span>
-            <span>Expiry: {{ sslExpiry }}</span>
+            <span>Trạng thái: {{ sslStatus }}</span>
+            <span>Ngày hết hạn: {{ sslExpiry }}</span>
           </div>
         </div>
 
         <div class="risk-layout">
           <div class="risk-factors">
-            <h3>Risk Factors List</h3>
+            <h3>Các yếu tố rủi ro</h3>
             <ul v-if="riskFactors.length">
-              <li v-for="(factor, index) in riskFactors" :key="index">{{ factor }}</li>
+              <li v-for="(factor, index) in riskFactors" :key="index">
+                {{ factor }}
+              </li>
             </ul>
             <p v-else>Không phát hiện tín hiệu rủi ro nổi bật.</p>
           </div>
 
-          <div class="risk-chart">
-            <h3>Risk Score Visualization</h3>
+          <!-- <div class="risk-chart">
+            <h3>Biểu đồ mức độ rủi ro</h3>
             <div class="chart-plot">
-              <span class="chart-y-label">Risk score</span>
               <div class="chart-bars">
                 <div
                   v-for="(item, index) in result.predictions"
@@ -64,14 +72,25 @@
                   :title="`${item.modelName}: ${item.confidence ?? 0}%`"
                 ></div>
               </div>
-            </div>
-          </div>
+            </div> -->
+          <!-- </div> -->
         </div>
       </section>
     </div>
   </div>
-  <div v-else class="no-result panel"><span class="empty-icon"><FileSearch :size="28" /></span><h2>Chưa có kết quả phân tích</h2><p>Hãy nhập URL và chạy phân tích trước khi xem Dashboard.</p><button class="primary-button" @click="router.push('/')">Quay về trang chủ <ArrowRight :size="16" /></button></div>
+
+  <div v-else class="no-result panel">
+    <span class="empty-icon">
+      <FileSearch :size="28" />
+    </span>
+    <h2>Chưa có kết quả phân tích</h2>
+    <p>Hãy nhập URL và chạy phân tích trước khi xem Dashboard.</p>
+    <button class="primary-button" @click="router.push('/')">
+      Quay về trang chủ <ArrowRight :size="16" />
+    </button>
+  </div>
 </template>
+
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
@@ -89,32 +108,47 @@ const riskFactors = computed(() => {
 
 const domainAgeText = computed(() => {
   const age = result.value?.urlInfo?.domainAgeDays
-  return typeof age === 'number' ? `${age} Days` : 'Not available'
+  return typeof age === 'number' ? `${age} ngày` : 'Chưa có dữ liệu'
 })
 
 const sslStatus = computed(() => {
   const ssl = result.value?.urlInfo?.ssl
-  if (!ssl || typeof ssl !== 'object') return 'Not available'
-  if (ssl.available === false) return 'Unavailable'
-  return ssl.verified ? 'Valid' : 'Unverified'
+
+  if (!ssl || typeof ssl !== 'object') return 'Chưa có dữ liệu'
+  if (ssl.available === false) return 'Không khả dụng'
+
+  return ssl.verified ? 'Hợp lệ' : 'Chưa xác minh'
 })
 
 const sslExpiry = computed(() => {
   const ssl = result.value?.urlInfo?.ssl
-  if (!ssl || typeof ssl !== 'object' || !ssl.not_after) return 'Not available'
+
+  if (!ssl || typeof ssl !== 'object' || !ssl.not_after) {
+    return 'Chưa có dữ liệu'
+  }
+
   return formatDomainDate(ssl.not_after)
 })
 
 function formatDomainDate(value) {
-  if (!value || value === 'Chưa có dữ liệu') return 'Not available'
+  if (!value || value === 'Chưa có dữ liệu') {
+    return 'Chưa có dữ liệu'
+  }
+
   const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return String(value).slice(0, 10)
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value).slice(0, 10)
+  }
+
   return date.toISOString().slice(0, 10)
 }
 
 function chartHeight(item) {
   const confidence = item.confidence
+
   if (confidence === null || confidence === undefined) return 12
+
   return Math.max(8, Math.min(100, confidence))
 }
 </script>

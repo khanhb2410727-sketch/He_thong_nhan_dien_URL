@@ -41,7 +41,7 @@ Content-Type: application/json
 ```json
 {
   "url": "https://example.com",
-  "models": ["bayesian_bert", "bert_phishing", "neural_symbolic_bert"]
+  "models": ["bayesian_bert", "bert_original", "bert_symbolic"]
 }
 ```
 
@@ -55,8 +55,8 @@ Content-Type: application/json
   "summary": "Potentially safe",
   "predictions": [
     {"model_id":"bayesian_bert","model_name":"Bayesian BERT","label":"Safe","confidence":0.985},
-    {"model_id":"bert_phishing","model_name":"BERT Phishing","label":"Malicious","confidence":0.91},
-    {"model_id":"neural_symbolic_bert","model_name":"Neural Symbolic BERT","label":"Safe","confidence":0.963}
+    {"model_id":"bert_original","model_name":"BERT Original","label":"Malicious","confidence":0.91},
+    {"model_id":"bert_symbolic","model_name":"BERT Symbolic","label":"Safe","confidence":0.963}
   ],
   "url_info": {
     "domain":"example.com", "subdomain":"www", "tld":".com", "ip_address":"93.184.216.34",

@@ -1,6 +1,6 @@
 export const MODEL_OPTIONS = [
   { id: 'bayesian_bert', name: 'Bayesian BERT', file: 'bayesian_bert_checkpoint.pth', description: 'BERT với lớp phân loại Bayesian' },
-  { id: 'bert_phishing', name: 'BERT Phishing', file: 'bert_phishing_final.pth', description: 'Mô hình BERT phân loại URL phishing' },
+  { id: 'bert_phishing', name: 'BERT Original', file: 'bert_phishing_final.pth', description: 'Mô hình BERT phân loại URL phishing' },
   { id: 'neural_symbolic', name: 'Neural Symbolic BERT', file: 'neural_symbolic_bert.pth', description: 'Kết hợp học sâu và ràng buộc logic' },
 ]
 

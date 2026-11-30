@@ -23,7 +23,7 @@ class PredictRequest(BaseModel):
         min_length=MIN_MODELS_PER_REQUEST,
         max_length=MAX_MODELS_PER_REQUEST,
         description="Danh sách id mô hình được chọn (1 - 3 mô hình)",
-        examples=[["bert_phishing", "neural_symbolic"]],
+        examples=[["bert_original", "bert_symbolic"]],
     )
 
     @field_validator("url")

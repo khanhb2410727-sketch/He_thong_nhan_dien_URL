@@ -63,7 +63,7 @@ def _build_suspicious_signals(
         signals.append("Độ ngẫu nhiên (entropy) của URL cao")
 
     for prediction in predictions:
-        if prediction["id"] != "neural_symbolic":
+        if prediction["id"] != "bert_symbolic":
             continue
 
         for rule in prediction.get("details", {}).get("active_rules", []):

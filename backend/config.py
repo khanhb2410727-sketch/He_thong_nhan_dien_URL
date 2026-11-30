@@ -37,16 +37,16 @@ MODEL_SPECS = {
         "description": "BERT với lớp Bayesian, hỗ trợ ước lượng độ bất định.",
         "estimated_vram_gb": 1.0,
     },
-    "bert_phishing": {
-        "id": "bert_phishing",
-        "name": "BERT Phishing",
+    "bert_original": {
+        "id": "bert_original",
+        "name": "BERT Original",
         "file": "bert_phishing_final.pth",
         "description": "BERT-base-uncased phân loại URL phishing.",
         "estimated_vram_gb": 1.0,
     },
-    "neural_symbolic": {
-        "id": "neural_symbolic",
-        "name": "Neural Symbolic BERT",
+    "bert_symbolic": {
+        "id": "bert_symbolic",
+        "name": "BERT Symbolic",
         "file": "neural_symbolic_bert.pth",
         "description": "Kết hợp BERT với suy luận luật Symbolic trên URL.",
         "estimated_vram_gb": 0.8,

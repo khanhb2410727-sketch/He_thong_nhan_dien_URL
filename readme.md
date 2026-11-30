@@ -122,7 +122,96 @@ flowchart TD
 | `.venv/` | Môi trường Python ảo của dự án. |
 
 
-## 6. Kết quả mong đợi
+## 6. Cơ chế Logic Loss của mô hình BERT Symbolic
+
+Mô hình **BERT Symbolic** (id `bert_symbolic`, hay `Neural Symbolic BERT`) kết hợp hai nhánh:
+
+- **Neural:** BERT dự đoán xác suất URL độc hại (`neural_probs`).
+- **Symbolic:** 12 luật heuristic trích xuất từ URL (`RULE_NAMES` trong `backend/models/src/symbolic/rules.py`), kèm Knowledge Base chứa `confidence` và `weight` của từng luật (`knowlegde_base.py`).
+
+Hai nhánh được hợp nhất qua module fusion. Để đầu ra cuối cùng **không mâu thuẫn** với các luật độ tin cậy cao đang kích hoạt, quá trình huấn luyện dùng thêm **Symbolic Consistency Loss** trong `backend/models/src/symbolic/logic_loss.py`.
+
+### 6.1. Dữ liệu đầu vào
+
+Ký hiệu batch size `B`, số luật `R = 12`:
+
+| Biến | Ý nghĩa |
+|---|---|
+| `p_b` (`malicious_prob`) | Xác suất mô hình gán cho nhãn malicious, đã clamp trong `[0, 1]`. |
+| `a_{b,r}` (`rule_features`) | Luật `r` có kích hoạt cho URL `b` hay không (`0/1`). |
+| `c_r` (`rule_confidences`) | Độ tin cậy của luật `r`, lấy từ `KnowledgeBase.confidence_vector(RULE_NAMES)`. |
+
+### 6.2. Công thức
+
+**Bước 1 — Trọng số luật đáng tin.** Chỉ luật có `confidence >= min_confidence` (mặc định `0.75`) mới tham gia:
+
+```
+w_{b,r} = a_{b,r} * clamp(c_r) * 1[c_r >= min_confidence]
+```
+
+**Bước 2 — Tổng trọng số theo từng mẫu:**
+
+```
+W_b = sum_r w_{b,r}
+```
+
+**Bước 3 — Hinge bình phương một phía:**
+
+```
+l_b = max(0, margin - p_b)^2
+```
+
+Loss chỉ phạt khi `p_b < margin`; không đẩy xác suất lên `1` và không phạt khi mô hình đã đủ tự tin.
+
+**Bước 4 — Trung bình có trọng số trên các mẫu có luật tin cậy kích hoạt** (`V = { b : W_b > 0 }`):
+
+```
+L_logic = sum_{b in V} (W_b * l_b) / sum_{b in V} W_b
+```
+
+Nếu không mẫu nào trong batch kích hoạt luật tin cậy, `L_logic = 0`.
+
+### 6.3. Kết hợp với Cross Entropy
+
+```
+L_total = L_CE + logic_weight * L_logic
+```
+
+Mặc định `logic_weight = 0.1`, `min_confidence = 0.75`, `margin = 0.90` (theo `combined_loss`). Hàm trả về `L_total` kèm `{"ce_loss", "logic_loss"}` (đã `detach`) để theo dõi khi huấn luyện.
+
+### 6.4. Luồng tính loss
+
+```mermaid
+flowchart TD
+    A[URL batch] --> B[BERT -> neural_probs]
+    A --> C[URLRuleExtractor -> rule_features]
+    D[KnowledgeBase -> rule_confidences] --> E
+    B --> F[malicious_prob p_b]
+    C --> E[Lọc luật: confidence >= 0.75]
+    E --> G[W_b = tổng a*confidence]
+    F --> H[Hinge: max 0, margin - p_b bình phương]
+    G --> I[Trung bình có trọng số trên mẫu W_b > 0]
+    H --> I
+    I --> J[L_logic]
+    K[Cross Entropy] --> L[L_total = L_CE + logic_weight * L_logic]
+    J --> L
+```
+
+### 6.5. Đặc điểm thiết kế
+
+- **Bất đối xứng:** chỉ kéo xác suất lên tới `margin`, không ép về `1`.
+- **Có trọng số:** luật càng tin cậy và càng nhiều luật kích hoạt thì mức phạt càng lớn.
+- **Không phụ thuộc nhãn:** loss là ràng buộc nhất quán giữa dự đoán và luật, không dùng label.
+- **Chọn lọc:** với `min_confidence = 0.75`, chỉ 6/12 luật hiện tại tham gia (`ip_address`, `punycode`, `brand_impersonation`, `suspicious_extension`, `encoding_anomaly`, `suspicious_redirect`).
+
+### 6.6. Lưu ý khi huấn luyện
+
+- Các luật chỉ mang tính heuristic: URL benign vẫn có thể kích hoạt luật tin cậy và bị kéo về malicious. Cần kiểm tra precision/recall từng luật trên tập validation trước khi bật vào loss.
+- `margin` mặc định khác nhau: `0.70` khi gọi `symbolic_consistency_loss` trực tiếp và `0.90` khi dùng `combined_loss`. Nên đặt tường minh.
+- Tính `rule_features` độc lập cho train/validation/test, không dùng nhãn để tạo kích hoạt và không tune ngưỡng trên test set.
+- Bắt đầu với `logic_weight` khoảng `0.05–0.1` rồi điều chỉnh trên validation.
+
+## 7. Kết quả mong đợi
 
 Hệ thống hướng đến việc cung cấp một giao diện phân tích URL trực quan, cho phép người dùng:
 

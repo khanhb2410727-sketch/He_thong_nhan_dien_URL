@@ -1,9 +1,9 @@
 """Kiểm thử nhanh backend mà không cần khởi động HTTP server.
 
 Ví dụ (chạy từ thư mục gốc dự án):
-    python -m backend.test --url https://www.example.com --models bert_phishing
+    python -m backend.test --url https://www.example.com --models bert_original
     python -m backend.test --url https://paypal-login.example.xyz \
-        --models bayesian_bert bert_phishing neural_symbolic
+        --models bayesian_bert bert_original bert_symbolic
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def main() -> int:
     parser.add_argument(
         "--models",
         nargs="+",
-        default=["bert_phishing"],
+        default=["bert_original"],
         choices=list(MODEL_IDS),
         help="Danh sách mô hình (1 - 3)",
     )

@@ -124,7 +124,7 @@ class ModelManager:
         return self._tokenizer
 
     def _instantiate(self, model_id: str) -> torch.nn.Module:
-        if model_id == "bert_phishing":
+        if model_id == "bert_original":
             from backend.models.src.bert_base.model import BERTClassifier
 
             return BERTClassifier(model_name=BERT_MODEL_NAME, num_classes=2)
@@ -134,7 +134,7 @@ class ModelManager:
 
             return BayesianBERT()
 
-        if model_id == "neural_symbolic":
+        if model_id == "bert_symbolic":
             from backend.models.src.neural_symbolic.model import NeuralSymbolicModel
 
             return NeuralSymbolicModel(model_name=BERT_MODEL_NAME, num_classes=2)
@@ -254,7 +254,7 @@ class ModelManager:
                 "note": "Độ bất định được ước lượng bằng Monte-Carlo sampling.",
             }
 
-        elif model_id == "neural_symbolic":
+        elif model_id == "bert_symbolic":
             output = model(
                 input_ids,
                 attention_mask,

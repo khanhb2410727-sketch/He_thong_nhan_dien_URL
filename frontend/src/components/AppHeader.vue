@@ -6,9 +6,9 @@
     </RouterLink>
     <nav class="nav-links">
       <RouterLink to="/">Home</RouterLink>
-      <a href="#about" @click.prevent="scrollAbout">About</a>
+      <!-- <a href="#about" @click.prevent="scrollAbout">About</a>
       <a href="#api" @click.prevent="scrollApi">API</a>
-      <a href="mailto: support@example.com">Contact</a>
+      <a href="mailto: support@example.com">Contact</a> -->
     </nav>
   </header>
 </template>

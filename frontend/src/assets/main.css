@@ -1,5 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+
 :root {
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   color: #17243b;
   background: #f4f7fb;
   font-synthesis: none;
@@ -55,7 +57,7 @@ a { color: inherit; }
   box-shadow: 0 10px 24px rgba(65, 105, 225, .24);
 }
 .brand-copy { display: grid; }
-.brand-copy strong { font: 800 20px "Manrope", sans-serif; letter-spacing: -.5px; }
+.brand-copy strong { font: 800 20px "Be Vietnam Pro", sans-serif; letter-spacing: -.5px; }
 .brand-copy strong span { color: var(--blue); }
 .brand-copy small { margin-top: 3px; color: var(--muted); font-size: 13px; }
 .nav-links { display: flex; align-items: center; gap: 34px; }
@@ -95,7 +97,7 @@ a { color: inherit; }
 .hero-copy h1 {
   margin: 22px 0 16px;
   max-width: 780px;
-  font: 800 clamp(42px, 5vw, 66px)/1.08 "Manrope", sans-serif;
+  font: 800 clamp(36px, 5vw, 56px)/1.08 "Be Vietnam Pro", sans-serif;
   letter-spacing: -2.8px;
 }
 .hero-copy h1 span { color: var(--blue); }
@@ -137,9 +139,9 @@ a { color: inherit; }
 .panel { background: white; border: 1px solid #e5ebf3; border-radius: 22px; box-shadow: var(--shadow); }
 .scan-panel { max-width: 940px; margin: 20px auto 0; padding: 36px 42px; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
-.section-heading h2 { margin: 9px 0 7px; font: 800 30px "Manrope", sans-serif; letter-spacing: -1px; }
+.section-heading h2 { margin: 9px 0 7px; font: 800 30px "Be Vietnam Pro", sans-serif; letter-spacing: -1px; }
 .section-heading p { margin: 0; color: var(--muted); font-size: 17px; }
-.step-badge { flex-shrink: 0; padding: 11px 14px; border-radius: 10px; color: var(--blue); background: #edf2ff; font: 800 16px "Manrope"; }
+.step-badge { flex-shrink: 0; padding: 11px 14px; border-radius: 10px; color: var(--blue); background: #edf2ff; font: 800 16px "Be Vietnam Pro"; }
 .step-badge span { color: #9aa6bc; }
 .field-label { display: block; margin-bottom: 10px; color: #354158; font-size: 17px; font-weight: 800; }
 .url-input-wrap {
@@ -189,7 +191,7 @@ a { color: inherit; }
 .model-content strong { font-size: 17px; color: #303c52; }
 .model-content small { min-height: 44px; color: #7d8797; font-size: 14px; line-height: 1.5; }
 .model-content code { color: #66799d; font-size: 12px; overflow-wrap: anywhere; }
-.model-number { position: absolute; right: 14px; top: 14px; color: #bec7d5; font: 800 13px "Manrope"; }
+.model-number { position: absolute; right: 14px; top: 14px; color: #bec7d5; font: 800 13px "Be Vietnam Pro"; }
 .selection-meta { display: flex; justify-content: space-between; margin-top: 12px; color: #8691a4; font-size: 14px; }
 .selection-meta span:first-child { color: #5f6d84; font-weight: 800; }
 .primary-button, .secondary-button {
@@ -225,7 +227,7 @@ a { color: inherit; }
 .feature-icon.blue { color: #4a70df; background: #edf2ff; }
 .feature-icon.purple { color: #8061cf; background: #f3efff; }
 .feature-icon.green { color: #319d64; background: #eaf8f0; }
-.feature-card h3 { margin: 20px 0 10px; font: 800 20px "Manrope"; }
+.feature-card h3 { margin: 20px 0 10px; font: 800 20px "Be Vietnam Pro"; }
 .feature-card p { margin: 0; color: #7b8798; font-size: 16px; line-height: 1.65; }
 .api-note { max-width: 940px; margin: 32px auto 0; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border: 2px solid #e0e7f2; border-radius: 15px; background: #edf2f9; color: #61718d; }
 .api-note strong { color: #455570; font-size: 17px; }
@@ -234,11 +236,11 @@ a { color: inherit; }
 
 .dashboard-page { padding-top: 38px; }
 .dashboard-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.dashboard-title-row h1 { margin: 10px 0 6px; font: 800 38px "Manrope"; letter-spacing: -1.5px; }
+.dashboard-title-row h1 { margin: 10px 0 6px; font: 800 38px "Be Vietnam Pro"; letter-spacing: -1.5px; }
 .muted { margin: 0; color: #7d899b; font-size: 16px; }
 .result-hero { padding: 34px 36px 26px; }
 .result-heading { text-align: center; }
-.result-heading h2 { margin: 10px 0 8px; font: 800 24px "Manrope"; overflow-wrap: anywhere; }
+.result-heading h2 { margin: 10px 0 8px; font: 800 24px "Be Vietnam Pro"; overflow-wrap: anywhere; }
 .url-domain { display: inline-flex; align-items: center; gap: 7px; color: #7f8ba0; font-size: 15px; }
 .result-overview { display: flex; align-items: center; justify-content: center; gap: 60px; margin: 24px auto 10px; }
 .gauge-wrap { width: 220px; flex-shrink: 0; text-align: center; }
@@ -249,14 +251,14 @@ a { color: inherit; }
 .gauge-value.warning { stroke: #dfa93b; }
 .gauge-value.danger { stroke: #d84f5c; }
 .gauge-dot { fill: #273248; stroke: white; stroke-width: 3; }
-.gauge-number { margin-top: -12px; font: 800 30px "Manrope"; }
+.gauge-number { margin-top: -12px; font: 800 30px "Be Vietnam Pro"; }
 .gauge-number small { color: #8d98aa; font-size: 14px; }
 .gauge-caption { color: #8994a5; font-size: 14px; }
 .assessment { min-width: 300px; }
 .verdict-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 30px; font-size: 16px; font-weight: 800; }
 .verdict-safe { color: #278a55; background: #e8f7ef; }
 .verdict-danger { color: #bd4050; background: #fff0f1; }
-.assessment h3 { margin: 16px 0 12px; font: 800 20px "Manrope"; }
+.assessment h3 { margin: 16px 0 12px; font: 800 20px "Be Vietnam Pro"; }
 .assessment-tags { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 20px; }
 .assessment-tags span { display: flex; align-items: center; gap: 7px; color: #69778d; font-size: 15px; }
 .assessment-tags .tag-safe { color: #399b64; }
@@ -273,9 +275,9 @@ a { color: inherit; }
 .model-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: #5373db; background: #edf2ff; }
 .prediction-state { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 30px; color: #2d9258; background: #e8f7ef; font-size: 14px; font-weight: 800; }
 .prediction-danger .prediction-state { color: #bf3f4d; background: #fff0f1; }
-.prediction-card h3 { margin: 18px 0 5px; font: 800 20px "Manrope"; }
+.prediction-card h3 { margin: 18px 0 5px; font: 800 20px "Be Vietnam Pro"; }
 .prediction-file { margin: 0; color: #929dac; font-size: 14px; }
-.prediction-result { margin: 17px 0 16px; color: #2e9c61; font: 800 28px "Manrope"; }
+.prediction-result { margin: 17px 0 16px; color: #2e9c61; font: 800 28px "Be Vietnam Pro"; }
 .prediction-danger .prediction-result { color: #c74753; }
 .confidence-row { display: flex; justify-content: space-between; color: #7c8899; font-size: 16px; }
 .confidence-row strong { color: #45516a; }
@@ -287,7 +289,7 @@ a { color: inherit; }
 .detail-panel { min-width: 0; padding: 26px; }
 .panel-title { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .detail-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; color: #4d6fe2; background: #edf2ff; }
-.panel-title h3 { margin: 0; font: 800 20px "Manrope"; }
+.panel-title h3 { margin: 0; font: 800 20px "Be Vietnam Pro"; }
 .panel-title p { margin: 4px 0 0; color: #929cac; font-size: 14px; }
 .source-list { display: grid; gap: 10px; }
 .source-item { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; background: #f7f9fc; }
@@ -313,7 +315,7 @@ a { color: inherit; }
 .raw-data summary { padding: 12px 0; cursor: pointer; }
 .no-result { max-width: 620px; margin: 100px auto 0; padding: 50px; text-align: center; }
 .empty-icon { width: 70px; height: 70px; margin: auto; display: grid; place-items: center; border-radius: 18px; color: #5879dc; background: #edf2ff; }
-.no-result h2 { margin: 22px 0 10px; font: 800 26px "Manrope"; }
+.no-result h2 { margin: 22px 0 10px; font: 800 26px "Be Vietnam Pro"; }
 .no-result p { margin: 0 0 24px; color: #8792a3; font-size: 17px; }
 .no-result .primary-button { margin: auto; }
 
@@ -420,7 +422,7 @@ a { color: inherit; }
 .prediction-card-header h3 {
   margin: 0;
   color: #17243b;
-  font: 800 22px/1.25 "Manrope", sans-serif;
+  font: 800 22px/1.25 "Be Vietnam Pro", sans-serif;
 }
 
 .prediction-card-header .prediction-state {
@@ -464,12 +466,12 @@ a { color: inherit; }
   margin-top: 14px;
   color: #17243b;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 300;
 }
 
 .prediction-confidence .progress-track {
   height: 20px;
-  margin-top: 7px;
+  margin-top: 25px;
   border: 0;
   border-radius: 8px;
   background: #edf0f5;
@@ -500,27 +502,36 @@ a { color: inherit; }
   border-radius: 22px;
   background: #fff;
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
-.phishing-panel > h2 {
-  margin: 0 0 18px;
-  color: #17243b;
-  font: 800 21px "Manrope", sans-serif;
-  letter-spacing: 0;
+.phishing-panel-header {
+  margin: -18px -22px 18px;
+  padding: 18px 24px;
+  background: var(--blue);
+  box-sizing: border-box;
 }
+
+.phishing-panel-header h2 {
+  text-align: center;
+  margin: 0;
+  color: #ffffff;
+  font: 800 21px "Be Vietnam Pro", sans-serif;
+}
+
 
 .info-block {
-  margin-bottom: 12px;
+  margin-bottom: 15px;
   padding: 0 0 8px;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #a9bfdc;
 }
 
 .info-block h3,
 .risk-factors h3,
 .risk-chart h3 {
-  margin: 0;
+  margin: 3px;
   color: #17243b;
-  font: 800 18px "Manrope", sans-serif;
+  font: 700 18px "Be Vietnam Pro", sans-serif;
 }
 
 .info-value {
@@ -529,7 +540,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 4px;
+  margin-top: 6px;
   color: #303c52;
   font-size: 16px;
   overflow-wrap: anywhere;

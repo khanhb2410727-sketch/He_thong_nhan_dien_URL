@@ -14,6 +14,7 @@ from backend.services.url_service import URLService
 logger = logging.getLogger(__name__)
 
 
+# Lấy phần tử khác None đầu tiên nếu đầu vào là tập hợp, hoặc giữ nguyên giá trị đơn.
 def _first(value: Any) -> Any:
     if isinstance(value, (list, tuple, set)):
         for item in value:
@@ -23,6 +24,7 @@ def _first(value: Any) -> Any:
     return value
 
 
+# Chuẩn hóa giá trị ngày giờ thành chuỗi ISO 8601 để thuận tiện trả về API.
 def _to_iso(value: Any) -> str | None:
     value = _first(value)
     if value is None:
@@ -37,6 +39,7 @@ def _to_iso(value: Any) -> str | None:
 
 
 class AnalysisService:
+    # Khởi tạo dịch vụ phân tích URL, cấu hình timeout và bộ thực thi tác vụ song song.
     def __init__(self, timeout: int = 5) -> None:
         self.timeout = timeout
         self.url_service = URLService(timeout=timeout)
@@ -45,6 +48,7 @@ class AnalysisService:
     # ------------------------------------------------------------------
     # DNS
     # ------------------------------------------------------------------
+    # Tra cứu các địa chỉ IPv4 và IPv6 tương ứng với hostname.
     def dns_lookup(self, hostname: str) -> dict[str, Any]:
         try:
             infos = socket.getaddrinfo(hostname, None)
@@ -76,6 +80,7 @@ class AnalysisService:
     # ------------------------------------------------------------------
     # SSL/TLS
     # ------------------------------------------------------------------
+    # Kết nối HTTPS và đọc chứng chỉ, thuật toán mã hóa cùng phiên bản TLS của máy chủ.
     def _read_certificate(
         self,
         hostname: str,
@@ -95,6 +100,7 @@ class AnalysisService:
                 )
 
     @staticmethod
+    # Tạo cấu hình SSL mặc định, ưu tiên sử dụng kho chứng chỉ CA của certifi.
     def _default_ssl_context() -> ssl.SSLContext:
         # Trên Windows, kho chứng chỉ hệ thống đôi khi thiếu CA gốc.
         # Ưu tiên bundle certifi đi kèm requests nếu có.
@@ -105,6 +111,7 @@ class AnalysisService:
         except ImportError:
             return ssl.create_default_context()
 
+    # Kiểm tra kết nối SSL/TLS và trích xuất thông tin, thời hạn của chứng chỉ.
     def ssl_info(self, hostname: str) -> dict[str, Any]:
         verified = True
         verification_error = None
@@ -210,6 +217,7 @@ class AnalysisService:
     # ------------------------------------------------------------------
     # WHOIS
     # ------------------------------------------------------------------
+    # Truy vấn WHOIS để lấy thông tin đăng ký, nhà cung cấp và tuổi domain.
     def whois_info(self, registered_domain: str) -> dict[str, Any]:
         try:
             import whois  # type: ignore
@@ -268,6 +276,7 @@ class AnalysisService:
     # ------------------------------------------------------------------
     # Tổng hợp
     # ------------------------------------------------------------------
+    # Nhận kết quả tác vụ nền với giới hạn thời gian và trả về dữ liệu dự phòng khi lỗi.
     def _resolve_future(
         self,
         future: Future,
@@ -280,6 +289,7 @@ class AnalysisService:
             logger.warning("Lỗi khi thu thập %s: %s", label, exc)
             return {**fallback, "error": str(exc)}
 
+    # Điều phối việc phân tích URL và tổng hợp kết quả chuyển hướng, DNS, SSL/TLS, WHOIS.
     def collect(self, url: str) -> dict[str, Any]:
         features = self.url_service.extract_features(url)
 
